@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pastelería Dulce Aroma</title>
+  <style>
+    :root {
+      --fondo: #f7f1ea;
+      --fondo-suave: #fffaf5;
+      --texto: #4a3f39;
+      --primario: #c9a48a;
+      --secundario: #e7d3c4;
+      --acento: #b98f73;
+      --tarjeta: #fffdfb;
+      --sombra: rgba(110, 82, 64, 0.12);
+      --borde: #ead9cc;
+      --descuento: #8f6a52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--fondo), #fdf8f3);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primario), var(--secundario));
+      padding: 2rem 1rem;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 6px 20px var(--sombra);
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    nav {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 0.9rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--texto);
+      font-weight: bold;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover {
+      background: var(--primario);
+      color: white;
+    }
+
+    main {
+      width: min(1100px, 92%);
+      margin: 2rem auto 3rem;
+    }
+
+    .hero {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 10px 24px var(--sombra);
+      margin-bottom: 2rem;
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+      color: var(--acento);
+    }
+
+    .hero p {
+      max-width: 760px;
+    }
+
+    .seccion {
+      margin-bottom: 2.2rem;
+    }
+
+    .seccion h2 {
+      margin-bottom: 1rem;
+      color: var(--acento);
+      font-size: 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 1rem;
+      box-shadow: 0 8px 18px var(--sombra);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(110, 82, 64, 0.16);
+    }
+
+    .card h3 {
+      margin-bottom: 0.4rem;
+      color: var(--texto);
+    }
+
+    .precio {
+      font-weight: bold;
+      color: var(--descuento);
+      margin-top: 0.4rem;
+    }
+
+    .stock {
+      font-size: 0.95rem;
+      color: #6a5a52;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      background: var(--secundario);
+      color: var(--texto);
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .promo {
+      background: linear-gradient(135deg, #f7e8dd, #fff8f2);
+      border: 1px dashed var(--primario);
+    }
+
+    .promo strong {
+      color: var(--descuento);
+    }
+
+    .info-box {
+      background: var(--tarjeta);
+      border-left: 6px solid var(--primario);
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px var(--sombra);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #7d6a5f;
+      border-top: 1px solid var(--borde);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .boton {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--acento);
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      transition: 0.3s ease;
+    }
+
+    .boton:hover {
+      background: var(--descuento);
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .hero,
+      .card,
+      .info-box {
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pastelería Dulce Aroma</h1>
+    <p>Delicias suaves, elegantes y preparadas para endulzar tu día.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#inventario">Inventario</a></li>
+      <li><a href="#descuentos">Descuentos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <h2>Bienvenido a Dulce Aroma</h2>
+      <p>
+        Aquí encontrarás un catálogo de productos variados que no son tortas, pasteles ni panes.
+        La página está diseñada con tonos suaves, una apariencia limpia y un estilo agradable para
+        invitar al cliente a descubrir productos artesanales y especiales desde la primera vista.
+      </p>
+      <a class="boton" href="#inventario">Ver catálogo</a>
+    </section>
+
+    <section class="seccion" id="inventario">
+      <h2>Inventario de productos</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Galletas de mantequilla</h3>
+          <p>Galletas suaves, con aroma casero y presentación delicada.</p>
+          <p class="precio">Precio: S/ 8.00</p>
+          <p class="stock">Stock disponible: 24 unidades</p>
+          <span class="badge">Producto estrella</span>
+        </article>
+
+        <article class="card">
+          <h3>Brownies artesanales</h3>
+          <p>Textura húmeda y sabor intenso a cacao.</p>
+          <p class="precio">Precio: S/ 10.00</p>
+          <p class="stock">Stock disponible: 18 unidades</p>
+          <span class="badge">Recién preparados</span>
+        </article>
+
+        <article class="card">
+          <h3>Alfajores rellenos</h3>
+          <p>Suaves, dulces y con relleno cremoso de manjar.</p>
+          <p class="precio">Precio: S/ 7.50</p>
+          <p class="stock">Stock disponible: 30 unidades</p>
+          <span class="badge">Ideal para regalo</span>
+        </article>
+
+        <article class="card">
+          <h3>Cupcakes decorados</h3>
+          <p>Porciones individuales con decoración elegante y color tenue.</p>
+          <p class="precio">Precio: S/ 9.50</p>
+          <p class="stock">Stock disponible: 20 unidades</p>
+          <span class="badge">Pedido especial</span>
+        </article>
+
+        <article class="card">
+          <h3>Mini donas</h3>
+          <p>Pequeñas, suaves y cubiertas con azúcar glas o glaseado ligero.</p>
+          <p class="precio">Precio: S/ 6.00</p>
+          <p class="stock">Stock disponible: 35 unidades</p>
+          <span class="badge">Muy vendidas</span>
+        </article>
+
+        <article class="card">
+          <h3>Fresas con crema</h3>
+          <p>Postre fresco, delicado y listo para servir.</p>
+          <p class="precio">Precio: S/ 11.00</p>
+          <p class="stock">Stock disponible: 16 unidades</p>
+          <span class="badge">Temporada</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" id="descuentos">
+      <h2>Descuentos de bienvenida</h2>
+      <div class="grid">
+        <article class="card promo">
+          <h3>Bienvenida dulce</h3>
+          <p><strong>10% de descuento</strong> en tu primera compra.</p>
+        </article>
+
+        <article class="card promo">
+          <h3>Combo inicial</h3>
+          <p><strong>15% de descuento</strong> al llevar 3 productos distintos.</p>
+        </article>
+
+        <article class="card promo">
+          <h3>Cliente nuevo</h3>
+          <p><strong>Entrega gratis</strong> en pedidos mayores a S/ 40.00.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" id="contacto">
+      <h2>Contacto</h2>
+      <div class="info-box">
+        <p><strong>Pastelería Dulce Aroma</strong></p>
+        <p>Atención personalizada para pedidos especiales, eventos y detalles dulces.</p>
+        <p>Teléfono: 999 999 999</p>
+        <p>Correo: contacto@dulcearoma.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Pastelería Dulce Aroma. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
